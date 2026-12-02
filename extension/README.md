@@ -12,7 +12,7 @@ Nhờ đó bạn thấy trong một chỗ: gofl nhìn ở đâu, Agent nhìn ở
 
 ## 1. Chuẩn bị
 
-Cần ba thứ: Go, Node.js và VS Code (từ 1.90).
+Cần Go 1.26+ cho cả hai CLI, Node.js 22 và VS Code (từ 1.90). Xem README.md tại thư mục gốc repository để build trên macOS/Linux và Windows.
 
 ### 1.1. Build binary `gofl`
 
@@ -33,13 +33,13 @@ Kiểm tra nhanh: `gofl crash -h` phải liệt kê `-agent-prompt`. Nếu khôn
 
 ```
 cd D:\NL&TKTT\extension
-npm install
-npm test                 # 41 test, không cần mở VS Code
+npm ci
+npm test                 # kiểm thử module thuần, không cần mở VS Code
 npm run package          # tạo gofl-vscode-0.3.0.vsix
 code --install-extension gofl-vscode-0.3.0.vsix
 ```
 
-Trong thư mục này đã có sẵn `gofl-vscode-0.3.0.vsix`, nên có thể cài ngay bằng lệnh cuối. Cài xong, khởi động lại VS Code.
+Sau khi đóng gói, nếu đã có `gofl-vscode-0.3.0.vsix`, có thể cài ngay bằng lệnh cuối. Cài xong, khởi động lại VS Code.
 
 Muốn thử từ mã nguồn mà không cài: mở thư mục `extension` trong VS Code, bấm **F5**, cửa sổ mới (Extension Development Host) sẽ có extension.
 
@@ -119,7 +119,7 @@ Cài đặt `gofl.agentMode`, hoặc lệnh **gofl: Choose prompt mode (E0 or E1
 | `gofl.perfPath` | rỗng | Binary `gofl` của nhóm E (`plan_efficency/gofl-run`). Rỗng thì dùng `gofl.path`. `gofl crash` luôn dùng `gofl.path` |
 | `gofl.perfArgs` | `[]` | Cờ thêm cho `gofl perf`, ví dụ `["-pkg", "./slow", "-setup", "docker compose up -d"]`. `perf`, `-dir`, `-out`, `-bench`, `-sizes` được thêm tự động |
 | `gofl.perfBench` | rỗng | Tên benchmark mặc định |
-| `gofl.perfSizes` | `100,10000` | Hai kích thước (nhỏ, lớn) mặc định |
+| `gofl.perfSizes` | `100,10000` | Hai kích thước mặc định; riêng goflsample dùng `100,5000` |
 | `gofl.notes.enabled` | `true` | Tắt thì không vẽ ghi chú trong editor |
 
 Màu đổi được trong `workbench.colorCustomizations`: `gofl.suspectBackground`, `gofl.agentBackground`, `gofl.addedBackground`, `gofl.removedBackground` và bốn màu `...Foreground` tương ứng.

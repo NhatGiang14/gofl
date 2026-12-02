@@ -19,3 +19,14 @@ out/
 # Binary release build (tái tạo bằng: go run scripts/build.go)
 plan_efficency/gofl-run/bin/
 plan_efficency/gofl-run/bin-local/
+
+# Repository-level automation and documentation
+!/.github/
+!/scripts/
+!/docs/
+# Local builds and generated Agent answers (never ground truth)
+/plan_efficency/gofl-run/src/gofl
+/plan_efficency/gofl-run/src/gofl-perf
+/plan_efficency/gofl-run/src/bin/
+**/gofl-localize.json
+.DS_Store
