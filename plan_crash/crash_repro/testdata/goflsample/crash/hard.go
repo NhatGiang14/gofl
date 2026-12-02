@@ -53,10 +53,10 @@ type Session struct{ auth *auth }
 
 // NewSession creates a session; anonymous sessions have no credentials.
 func NewSession(anonymous bool) *Session {
-	if anonymous {
-		return &Session{auth: &auth{}} // anonymous sessions get empty credentials instead of nil
-	}
-	return &Session{auth: &auth{token: "t"}}
+    if anonymous {
+        return &Session{} // BUG:C9 auth is nil for anonymous sessions
+    }
+    return &Session{auth: &auth{token: "t"}}
 }
 
 // Token returns the session token.

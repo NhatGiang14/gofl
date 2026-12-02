@@ -243,7 +243,11 @@ func readLocalize(ws string) []finding.Location {
 		if fn == "" {
 			fn = l.Func
 		}
-		out = append(out, finding.Location{File: filepath.ToSlash(l.File), Func: fn, Line: l.Line})
+		out = append(out, finding.Location{
+			File: strings.ReplaceAll(filepath.ToSlash(l.File), "\\", "/"),
+			Func: fn,
+			Line: l.Line,
+		})
 	}
 	return out
 }
