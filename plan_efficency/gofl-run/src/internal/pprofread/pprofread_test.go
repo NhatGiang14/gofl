@@ -187,3 +187,36 @@ func TestPeriodAndCPUOnly(t *testing.T) {
 		t.Fatalf("cpu only: %+v %v", p, err)
 	}
 }
+
+// Both path styles must work regardless of the OS reading the profile.
+func TestFromProfileForeignRoots(t *testing.T) {
+	cases := []struct{ root, file string }{
+		{"/proj", "/proj/internal/a.go"},
+		{`C:\proj`, `c:\Proj\internal\a.go`},
+	}
+	for _, c := range cases {
+		t.Run(c.root, func(t *testing.T) {
+			raw := pproftest.Build([]pproftest.Sample{{Stack: []string{"app.f@" + c.file + ":1"}, Count: 5}})
+			p, err := pprofread.FromProfile(raw, pprofread.Options{Root: c.root})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got := p.Stacks[0].Leaf().File; got != "internal/a.go" {
+				t.Errorf("file = %q, want internal/a.go", got)
+			}
+		})
+	}
+}
+
+func TestNormalizeRootRelative(t *testing.T) {
+	abs, err := filepath.Abs(".")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := pprofread.NormalizeRoot("."); got != filepath.ToSlash(abs) {
+		t.Errorf("root = %q, want %q", got, filepath.ToSlash(abs))
+	}
+	if got := pprofread.NormalizeRoot(""); got != "" {
+		t.Errorf("empty root = %q", got)
+	}
+}

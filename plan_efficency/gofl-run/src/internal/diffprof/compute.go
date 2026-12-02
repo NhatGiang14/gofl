@@ -407,10 +407,7 @@ func rootOf(dir string) string {
 	if dir == "" {
 		dir = "."
 	}
-	if abs, err := filepath.Abs(dir); err == nil {
-		return abs
-	}
-	return dir
+	return pprofread.NormalizeRoot(dir)
 }
 
 // reportDifference writes one line when the raw and per-operation rankings

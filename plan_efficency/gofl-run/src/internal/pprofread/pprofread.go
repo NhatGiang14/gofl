@@ -101,14 +101,7 @@ func FromProfile(p *profile.Profile, opt Options) (*Profile, error) {
 	if err != nil {
 		return nil, err
 	}
-	root := ""
-	if opt.Root != "" {
-		if abs, err := filepath.Abs(opt.Root); err == nil {
-			root = filepath.ToSlash(abs)
-		} else {
-			root = filepath.ToSlash(opt.Root)
-		}
-	}
+	root := NormalizeRoot(opt.Root)
 
 	agg := map[string]*Stack{}
 	var order []string
@@ -213,6 +206,22 @@ func expand(s *profile.Sample, root string) []Frame {
 		out[n-1-i] = f
 	}
 	return out
+}
+
+// NormalizeRoot preserves absolute profile paths from either Unix or Windows.
+// Only relative roots are resolved against the current host's working directory.
+// An empty root keeps relative-path conversion disabled.
+func NormalizeRoot(root string) string {
+	if root == "" {
+		return ""
+	}
+	if isAbs(slashClean(root)) {
+		return slashClean(root)
+	}
+	if abs, err := filepath.Abs(root); err == nil {
+		return slashClean(abs)
+	}
+	return slashClean(root)
 }
 
 // RelFile turns the file of a function into the form of hotspots.json: slash

@@ -437,3 +437,23 @@ func TestRankDefaultsToPerOpWithBench(t *testing.T) {
 		t.Fatalf("%v %v", h, err)
 	}
 }
+
+func TestRankForeignRoots(t *testing.T) {
+	cases := []struct{ root, file string }{
+		{"/proj", "/proj/internal/a.go"},
+		{`C:\proj`, `c:\Proj\internal\a.go`},
+	}
+	for _, c := range cases {
+		t.Run(c.root, func(t *testing.T) {
+			base := prof(ms10, stk(1, "f@"+c.file))
+			scaled := prof(ms10, stk(5, "f@"+c.file))
+			h, _, err := rank(t, base, scaled, Options{Dir: c.root})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if len(h) != 1 || h[0].File != "internal/a.go" || h[0].NDC != 1 {
+				t.Fatalf("hotspots = %+v", h)
+			}
+		})
+	}
+}
